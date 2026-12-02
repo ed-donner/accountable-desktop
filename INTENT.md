@@ -34,8 +34,8 @@ Keep going until all six are true.
 3. **It works offline.** The app makes no request outside itself, and the end-to-end tests fail if it tries. The installed app has no network port open.
 4. **It installs and runs.** On Linux, `npm run make` builds an installer that installs the app, which opens with the sample data. The same command builds the Mac and Windows installers on those systems. I'll build and open it on my own computer from a fresh clone, and it must work first time.
 5. **`npm run check` passes,** and the spec in `docs/` describes the desktop app as built.
-6. **An independent evaluation passes.** A thread that built nothing and changes no code checks each criterion from a fresh clone. That includes checking the changes to `e2e/` against `docs/TEST_CHANGES.md`, and checking that `INTENT.md` matches `main`. It goes through every screen in the spec in the built app, taking screenshots, and writes the results and evidence in `docs/EVALUATION.md`. If anything fails, fix it and evaluate again, up to three times.
+6. **An independent evaluation passes.** A thread that built nothing and changes no code checks each criterion from a fresh clone. That includes checking the changes to `e2e/` against `docs/TEST_CHANGES.md`, and checking that no agent has changed `INTENT.md`. It goes through every screen in the spec in the built app, taking screenshots, and writes the results and evidence in `docs/EVALUATION.md`. If anything fails, fix it and evaluate again, up to three times.
 
 ## How to carry this out
 
-Work on a branch named `desktop`, and merge into it as you go. I won't review anything until the work is finished. When the evaluation passes, open one pull request from `desktop` into `main` and tell me. If the third evaluation fails, stop and tell me what's left.
+Each thread works on its own branch from `main`, and merges its finished work into `main` through a pull request. I won't review anything until the work is finished. When the evaluation passes, tell me. If the third evaluation fails, stop and tell me what's left.

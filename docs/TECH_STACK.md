@@ -16,7 +16,7 @@ Commands are npm scripts in a `package.json` at the repo root, so they work the 
 - `npm run make` builds the installer for the system it runs on
 - A git pre-commit hook, through lefthook, formats the staged files, then runs the lint, type and secrets checks
 
-npm 11 runs a dependency's install script only when `allowScripts` in `package.json` lists it, so list each one the app needs, such as Electron's.
+npm 11 runs a dependency's install script only when `allowScripts` in `package.json` lists it, so list each one the app and the installers need on every system, such as Electron's, and `macos-alias` and `fs-xattr` for the Mac `.dmg`. The cloud runs Linux, so check the lockfile for packages that only Mac or Windows installs.
 
 `docs/STATUS.md` and the "Running the app" section of `README.md` say how to run the app.
 

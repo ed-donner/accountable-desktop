@@ -14,10 +14,10 @@ This project converts Accountable, an existing web app, into a desktop app. Acco
 
 ## How to work
 
-- Work on a branch of your own, and merge it into `desktop` once its tests pass. Never push to `main` or merge into it. The owner does that.
-- Commit and push as you go, so nothing is lost if your session stops.
-- Until the desktop app is finished, tests of parts not yet built can fail. No test that passes on `desktop` may fail on your branch.
-- Before you merge, have the reviewer subagent review your branch against `desktop`, and fix its Important findings.
+- Start from `main`, and commit and push your branch as you go, so nothing is lost if your session stops.
+- Until the desktop app is finished, tests of parts not yet built can fail. No test that passes on `main` may fail on your branch.
+- Before you finish, have the reviewer subagent review your branch against `main`, and fix its Important findings.
+- When your work is finished, merge `main` into your branch and run the checks again. Then open a pull request into `main`, and merge it yourself with `git merge` and `git push origin main`. The owner wants every thread to merge its own finished work into `main` this way, without waiting for anyone.
 - Leave `docs/` until the app is finished, apart from `docs/TEST_CHANGES.md`. Then bring the spec, `docs/STATUS.md`, `docs/TECH_STACK.md` and this file up to date.
 
 ## Checks and tests

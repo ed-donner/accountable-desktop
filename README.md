@@ -32,7 +32,7 @@ The threads use the Claude GitHub App to push their branches and open pull reque
 
 ## 4. Create the project
 
-Open **Projects** in the sidebar and click **New project**. Name it Accountable Desktop and leave "What do you want to work on?" empty. Under **Context**, click **+**, choose **Add repository** and pick your new repo. Make sure **Project coordinator** is on, then click **Create project**.
+Open **Projects** in the sidebar and click **New project**. Name it Accountable Desktop and leave "What do you want to work on?" empty. Under **Context**, click **+**, choose **Add repository** and pick your new repo, then click **Create project**.
 
 When the project opens, the coordinator looks through the repo and may suggest some threads. Leave those and open the project's settings.
 
@@ -46,14 +46,18 @@ set -euo pipefail
 /opt/node22/bin/n 26
 for tool in node npm npx; do ln -sf "/usr/local/bin/$tool" "/opt/node22/bin/$tool"; done
 /opt/node22/bin/node --version | grep -q '^v26\.'
-apt-get update
-apt-get install -y xvfb xauth fakeroot
+for attempt in 1 2 3 4 5; do
+  apt-get update || true
+  apt-get install -y --fix-missing xvfb xauth fakeroot && break
+  [ "$attempt" = 5 ] && exit 1
+  sleep 20
+done
 curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
 ```
 
-It puts Node 26 in place of the cloud's Node 22, since Accountable needs Node 24 or later. It also installs a virtual display for the desktop app's tests, the tools to build a Linux installer, and gitleaks for the secrets check. If any step fails, the script stops.
+It puts Node 26 in place of the cloud's Node 22, since Accountable needs Node 24 or later. It also installs a virtual display for the desktop app's tests, the tools to build a Linux installer, and gitleaks for the secrets check. Ubuntu's download server sometimes times out, so that install is tried up to five times. If any step fails, the script stops.
 
-Choose the new environment for the project.
+Choose the new environment for the project. On the same page, set **Your computer** to Off, so that the threads work only in the cloud and never in the folders on your computer.
 
 Then open **Memory**, paste this into **Project instructions** and click **Save changes**:
 
@@ -65,21 +69,22 @@ Carry out everything in INTENT.md.
 
 As soon as you save the instructions, the coordinator starts work. You don't need to send it a message. If nothing starts, send it the same line as a message: `Carry out everything in INTENT.md.`
 
-The agents work on a branch called `desktop` and merge their own work into it. You don't review anything along the way. When the independent evaluation passes, the coordinator opens one pull request from `desktop` into `main` and tells you. `docs/EVALUATION.md` on that branch has the results, with screenshots.
+Each agent works on its own branch, then merges its finished work into `main` through a pull request. You don't review anything along the way. When the independent evaluation passes, the coordinator tells you. `docs/EVALUATION.md` has the results, with screenshots.
+
+The build takes several hours. Now and then a thread stops while other work is waiting for it. If your repo on GitHub gets no new commits or pull requests for about an hour, read the coordinator's latest message. If it doesn't say what the threads are waiting for, send it this: `Please check that every thread is still working, and keep going.`
 
 ## 6. Try it on your computer
 
-Clone your copy and build the app from the `desktop` branch. Use your own GitHub name, and your repo's name if it isn't `accountable-desktop`:
+Clone your copy and build the app. Use your own GitHub name, and your repo's name if it isn't `accountable-desktop`:
 
 ```
 git clone https://github.com/YOUR-GITHUB-NAME/accountable-desktop.git
 cd accountable-desktop
-git checkout desktop
 npm install
 npm run make
 ```
 
-"Running the app" below says where the installer is and how to open the app the first time on your system. Once you're happy with it, merge the pull request.
+"Running the app" below says where the installer is and how to open the app the first time on your system.
 
 ## Running the app
 
