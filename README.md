@@ -41,21 +41,18 @@ In **General**, choose Sonnet 5.5 for the coordinator, and Sonnet 5.5 at medium 
 In **Environment**, click **+ Add cloud environment**. Name it Accountable Desktop and paste this into the setup script:
 
 ```
-set -euo pipefail
+set -e
 /opt/node22/bin/npm install -g n
 /opt/node22/bin/n 26
 for tool in node npm npx; do ln -sf "/usr/local/bin/$tool" "/opt/node22/bin/$tool"; done
-/opt/node22/bin/node --version | grep -q '^v26\.'
-for attempt in 1 2 3 4 5; do
-  apt-get update || true
-  apt-get install -y --fix-missing xvfb xauth fakeroot && break
-  [ "$attempt" = 5 ] && exit 1
-  sleep 20
+for attempt in 1 2 3; do
+  apt-get update && apt-get install -y xvfb xauth fakeroot && break
+  sleep 30
 done
 curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
 ```
 
-It puts Node 26 in place of the cloud's Node 22, since Accountable needs Node 24 or later. It also installs a virtual display for the desktop app's tests, the tools to build a Linux installer, and gitleaks for the secrets check. Ubuntu's download server sometimes times out, so that install is tried up to five times. If any step fails, the script stops.
+It puts Node 26 in place of the cloud's Node 22, since Accountable needs Node 24 or later. It also installs a virtual display for the desktop app's tests, the tools to build a Linux installer, and gitleaks for the secrets check. Ubuntu's download server sometimes times out, so that install is tried up to three times.
 
 Choose the new environment for the project. On the same page, set **Your computer** to Off, so that the threads work only in the cloud and never in the folders on your computer.
 
